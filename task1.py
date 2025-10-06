@@ -1,4 +1,6 @@
 def find_coins_greedy(amount):
+    if amount < 0:
+        raise ValueError("Сума не може бути від'ємною")
     coins = [50, 25, 10, 5, 2, 1]  
     result = {}
     for coin in coins:
@@ -13,6 +15,8 @@ print(find_coins_greedy(113))
 
 
 def find_min_coins(amount):
+    if amount < 0:
+        raise ValueError("Сума не може бути від'ємною")
     coins = [50, 25, 10, 5, 2, 1]
     dp = [float('inf')] * (amount + 1)
     prev = [-1] * (amount + 1)
